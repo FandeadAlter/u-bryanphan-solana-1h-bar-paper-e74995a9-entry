@@ -4,8 +4,8 @@
 //
 // Design, tuned on the kit's dev window (136 bars) plus rolling 72h slices and a
 // mirrored-return uptrend stress, against the buy-and-hold house baseline:
-//   1. Probe: on the first tradable bar, buy every asset with 50% of equity in
-//      equal slices. Half exposure from bar 0 keeps upside participation while
+//   1. Probe: on the first tradable bar, buy every asset with 40% of equity in
+//      equal slices. Partial exposure from bar 0 keeps upside participation while
 //      leaving room to concentrate once there is a signal; full initial exposure
 //      was buy-and-hold with extra churn, zero exposure lost too much in uptrends.
 //   2. Rotate every 24 bars starting at bar 12 (bars 12, 36, 60 in a 72h window):
@@ -35,7 +35,7 @@
 
 import { runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
 
-const INIT_FRACTION = 0.5; // share of equity deployed in the equal-weight probe
+const INIT_FRACTION = 0.4; // share of equity deployed in the equal-weight probe
 const FIRST_ROTATION = 12; // first rotation bar (tradable-bar index)
 const ROTATION_PERIOD = 24; // bars between rotations
 const HYSTERESIS = 1.0; // score margin a challenger must clear to displace an incumbent
